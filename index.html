@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The crabbage experiment</title>
+<meta name="claude:search" content="A short real-time 3D film about carcinisation, the tendency of things to evolve into crabs. A wild mustard plant on a sea cliff has its DNA cut by a claw-shaped protein, then cabbage, kale, broccoli, sprouts, kohlrabi and cauliflower all turn into crabs, and so does the ground. Press play, scrub the timeline or drag to look around. Sunset sky, painted clouds, original score. Also: crab evolution meme animation, vegetable crabs, genetic engineering cartoon.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2430">
+<style>
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+:root{color-scheme:dark;--mustard:#ffcf2e;--ink:#17201b;--crab:#d93d12;--page:#f3f2ee;--soil:#e6dccb;--soil2:#d3c4a8;
+  --b:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px);--l:max(16px,env(safe-area-inset-left,0px));--r:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#1c2430;color:#fff;font:500 17px/1.4 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible+.thumb{outline:3px solid var(--mustard);outline-offset:3px;border-radius:10px}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fade{transition:opacity .45s}.off{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="3D film"></div>
+
+<style>
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--t) + clamp(28px,8vh,84px)) var(--r) calc(var(--b) + clamp(28px,6vh,60px)) var(--l);pointer-events:none;
+  background:linear-gradient(#141c28d9,#141c2866 34%,#141c2800 56%,#10150fa6)}
+#intro>*{max-width:660px;width:100%;margin-inline:auto;text-align:center}
+h1{font:400 clamp(40px,11.4vw,92px)/1 "Young Serif",Georgia,serif;margin:0 0 16px;letter-spacing:-.015em;display:flex;justify-content:center;align-items:baseline;white-space:nowrap}
+h1 svg{height:.98em;width:auto;margin-right:.02em;overflow:visible;transform:translateY(.15em);flex:none}
+h1 .up,h1 .dn{transform-origin:16px 56px;animation:up 4.2s infinite}h1 .dn{animation-name:dn}
+@keyframes up{0%,78%{transform:rotate(-9deg)}82%{transform:rotate(12deg)}86%{transform:rotate(-13deg)}90%{transform:rotate(12deg)}96%,100%{transform:rotate(-9deg)}}
+@keyframes dn{0%,78%{transform:rotate(9deg)}82%{transform:rotate(-12deg)}86%{transform:rotate(13deg)}90%{transform:rotate(-12deg)}96%,100%{transform:rotate(9deg)}}
+#intro p{margin:0 auto;font-size:clamp(16px,4.3vw,20px);max-width:30em;text-wrap:balance;text-shadow:0 1px 14px #0b1018b0}
+#go{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;background:var(--mustard);color:var(--ink);font-weight:700;font-size:19px;min-height:60px;padding:0 30px 0 24px;border-radius:30px;box-shadow:0 10px 34px #0b101866;transition:transform .15s}
+#go:active{transform:scale(.96)}#go[disabled]{background:#ffffff2e;color:#fff;cursor:default;box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#go svg{width:20px;height:20px;flex:none}
+#note{display:block;margin-top:14px;font-size:14px;min-height:1.4em;text-shadow:0 1px 10px #0b1018}
+#bar{height:4px;border-radius:2px;background:#ffffff30;margin:16px auto 0;max-width:240px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--mustard)}
+</style>
+<div id="intro" class="fade">
+  <div>
+    <h1 aria-label="Carcinisation"><svg viewBox="0 0 98 112" aria-hidden="true"><g fill="currentColor"><g class="up"><path d="M4 57A50 50 0 0 1 95 27.4 38 38 0 0 0 32 57Z"/><circle cx="37" cy="37" r="5"/><circle cx="46" cy="26.5" r="4.6"/><circle cx="58" cy="20.5" r="4"/><circle cx="70" cy="18.6" r="3.3"/></g><g class="dn"><path d="M4 55A50 50 0 0 0 95 84.6 38 38 0 0 1 32 55Z"/><circle cx="37" cy="75" r="5"/><circle cx="46" cy="85.5" r="4.6"/><circle cx="58" cy="91.5" r="4"/><circle cx="70" cy="93.4" r="3.3"/></g></g></svg><span aria-hidden="true">arcinisation</span></h1>
+    <p>What happens when evolution is left alone for long enough, and everything turns into a crab. We didn’t wait. We edited the mustard.</p>
+  </div>
+  <div><button id="go" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5 17.5 10 4 17.5Z" fill="currentColor"/></svg><span>Growing the plant</span></button><div id="bar"><i></i></div><span id="note" role="status">Loading</span></div>
+</div>
+
+<style>
+#cap{position:fixed;left:var(--l);right:var(--r);bottom:calc(var(--b) + 92px);text-align:center;pointer-events:none;font-size:clamp(20px,5.3vw,28px);line-height:1.25;font-weight:560;text-wrap:balance;text-shadow:0 0 2px #0b101880,0 2px 22px #0b1018c0;opacity:0}
+#cap b{font:400 1.7em/1.05 "Young Serif",Georgia,serif;display:block;font-variant-numeric:lining-nums tabular-nums}
+#seq{display:none;position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+#seq text{font-family:"Young Serif",Georgia,serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#3a1206b8;stroke-width:5px;stroke-linejoin:round}#seq .s{font:600 13px "Hanken Grotesk",system-ui,sans-serif;fill:#ffe9d6;stroke-width:4px}
+#seq line{stroke:#ffe9d6;stroke-width:1.5}
+/* the table from the textbook */
+#fig{position:absolute;left:var(--l);right:var(--r);bottom:calc(var(--b) + 84px);color:var(--ink);pointer-events:none;max-width:1180px;margin-inline:auto}
+#figs{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#fig::before{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;top:-14px;bottom:calc(-84px - var(--b));background:var(--page);transform:translateY(var(--drop,0))}
+#fig p{position:relative;margin:0 0 10px;font-size:clamp(15px,3.9vw,18px);font-weight:600}
+#tab{position:relative;display:grid;gap:2px;font-size:clamp(13px,3.5vw,16px);line-height:1.2}
+#tab span{background:var(--soil);padding:7px 10px;display:grid;align-items:center;min-height:34px;will-change:transform}
+#tab i{grid-area:1/1;font-style:normal}#tab i+i,#tab .c i{visibility:hidden}#tab .c i+i{visibility:visible}
+/* both names keep their room, so the table never jumps */
+#tab .h{background:var(--soil2);font-weight:750}
+#tab .c{background:var(--mustard)}#tab .c.w{background:var(--crab);color:#fff;font-weight:750}
+#tab .c{animation:flip .38s cubic-bezier(.2,1.8,.4,1)}
+@media(max-height:660px){#tab span{min-height:27px;padding:4px 10px}#fig p{margin-bottom:6px}}
+@keyframes flip{0%{transform:scale(1.18) rotate(-3deg)}100%{transform:none}}
+#wild{position:fixed;color:var(--ink);font-size:clamp(13px,3.4vw,15px);line-height:1.2;pointer-events:none;width:9.5em;margin-left:-4.75em;text-align:center;opacity:0}
+#end{position:fixed;left:var(--l);right:var(--r);top:calc(var(--t) + clamp(40px,13vh,130px));color:var(--ink);text-align:center;opacity:0;pointer-events:none}
+#end h2{font:400 clamp(32px,8.8vw,52px)/1.08 "Young Serif",Georgia,serif;margin:0 auto 14px;max-width:12em;text-wrap:balance}
+#end p{margin:0 auto;max-width:27em;text-wrap:balance}
+#end button{margin-top:26px;background:var(--ink);color:#fff;font-weight:700;min-height:52px;padding:0 26px;border-radius:26px}
+</style>
+<svg id="seq" aria-hidden="true"></svg>
+<div id="cap" aria-live="polite"></div>
+<div id="wild">Wild mustard plant (<i>Brassica oleracea</i>)</div>
+<div id="figs"><div id="fig" class="off"><p></p><div id="tab"></div></div></div>
+<div id="end"><h2>Everything becomes a crab, eventually.</h2><p>Crustaceans really have done it, at least five separate times. Mustard, so far, has not.</p><button id="again">Edit it again</button></div>
+
+<style>
+#ctl{position:fixed;left:0;right:0;bottom:0;padding:26px var(--r) calc(var(--b) + 14px) var(--l);display:flex;gap:8px;align-items:center;background:linear-gradient(#0b101800,#0b10188c)}
+#ctl.page{background:none;color:var(--ink)}
+#ctl button{width:44px;height:44px;display:grid;place-items:center;flex:none}#ctl svg{width:24px;height:24px}
+#scrub{position:relative;flex:1;height:44px}
+#scrub .rail,#scrub .fill,#scrub .tick{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:2px;left:0;pointer-events:none}
+#scrub .rail{right:0;background:currentColor;opacity:.32}#scrub .fill{background:var(--mustard);width:0}#ctl.page .fill{background:var(--crab)}
+#scrub .tick{width:3px;height:12px;margin:-6px 0 0 -1.5px;background:currentColor;opacity:.55}
+#scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:none}
+#scrub .thumb{position:absolute;top:50%;width:38px;height:30px;margin:-19px 0 0 -19px;pointer-events:none;color:var(--mustard)}#ctl.page .thumb{color:var(--crab)}
+#scrub .thumb svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 3px #0b101880)}#ctl.page .thumb svg{filter:none}
+#hint{position:fixed;left:50%;top:calc(var(--t) + 18px);transform:translateX(-50%);white-space:nowrap;font-size:14px;background:#0b10188c;padding:8px 14px;border-radius:18px;pointer-events:none}
+#fail{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:32px;background:#1c2430}
+</style>
+<div id="hint" class="fade off">Drag to look around</div>
+<div id="ctl" class="fade off">
+  <button id="play" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <div id="scrub"><i class="rail"></i><i class="fill"></i><input id="seek" type="range" min="0" max="86.4" step="0.01" value="0" aria-label="Film position"><div class="thumb"><svg viewBox="-20 -16 40 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g id="legs"></g><path d="M-8 1C-8-7 8-7 8 1 8 6-8 6-8 1Z" fill="currentColor"/><path d="M-3.5-5v-4M3.5-5v-4"/><path d="M-8-1-13-5M8-1 13-5"/><path d="M-13-5c-4-1-4-7-1-8l0 4 3-3c2 3 1 6-2 7ZM13-5c4-1 4-7 1-8l0 4-3-3c-2 3-1 6 2 7Z" fill="currentColor" stroke-width="1"/></svg></div></div>
+  <button id="snd" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="no" d="m17 9 5 6m0-6-5 6"/></svg></button>
+  <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<div id="fail"><p></p></div>
+<noscript><p style="position:fixed;inset:auto 0 40% 0;text-align:center">This film is drawn live by your device, so it needs JavaScript.</p></noscript>
+
+<script src="lib/three.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/util.js"></script>
+<script src="js/crab.js"></script>
+<script src="js/leaves.js"></script>
+<script src="js/plant.js"></script>
+<script src="js/world.js"></script>
+<script src="js/veg.js"></script>
+<script src="js/dna.js"></script>
+<script src="js/plate.js"></script>
+<script src="js/film.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>
